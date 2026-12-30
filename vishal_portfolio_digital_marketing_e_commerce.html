@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vishal Kumar | Digital Marketing &amp; E-Commerce Expert</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        glass: {
+                            light: 'rgba(255, 255, 255, 0.12)',
+                            border: 'rgba(255, 255, 255, 0.22)',
+                            dark: 'rgba(15, 23, 42, 0.45)',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Ambient animated gradient background for glassmorphism */
+        body {
+            background-color: #0b1120;
+            background-image: 
+                radial-gradient(at 10% 20%, rgba(99, 102, 241, 0.35) 0px, transparent 50%),
+                radial-gradient(at 85% 15%, rgba(236, 72, 153, 0.25) 0px, transparent 50%),
+                radial-gradient(at 50% 80%, rgba(14, 165, 233, 0.28) 0px, transparent 50%);
+            background-attachment: fixed;
+            color: #f8fafc;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+        }
+
+        .glass-card-hover {
+            transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+        }
+        .glass-card-hover:hover {
+            transform: translateY(-4px);
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.28);
+        }
+
+        .glass-nav {
+            background: rgba(11, 17, 32, 0.65);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .pending-badge {
+            background: rgba(245, 158, 11, 0.15);
+            border: 1px dashed rgba(245, 158, 11, 0.5);
+            color: #fcd34d;
+        }
+
+        .confirmed-badge {
+            background: rgba(16, 185, 129, 0.15);
+            border: 1px solid rgba(16, 185, 129, 0.4);
+            color: #6ee7b7;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-indigo-500/40 selection:text-white min-h-screen flex flex-col">
+
+    <!-- Navigation Bar -->
+    <header class="glass-nav sticky top-0 z-50 w-full">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <a href="#top" class="text-lg sm:text-xl font-bold tracking-tight text-white flex items-center gap-2">
+                    <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-500 to-pink-500 flex items-center justify-center text-sm shadow-lg">VK</span>
+                    <span>Vishal Kumar</span>
+                </a>
+                
+                <!-- Desktop Nav -->
+                <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300" aria-label="Primary Navigation">
+                    <a href="#about" class="hover:text-white transition">About</a>
+                    <a href="#skills" class="hover:text-white transition">Skills</a>
+                    <a href="#experience" class="hover:text-white transition">Experience</a>
+                    <a href="#projects" class="hover:text-white transition">Projects</a>
+                    <a href="#resume" class="hover:text-white transition">Resume</a>
+                    <a href="#contact" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/15 transition">Contact</a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" type="button" aria-label="Toggle menu" aria-expanded="false" class="md:hidden p-2 rounded-xl text-slate-200 hover:bg-white/10 focus:outline-none">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Nav -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-white/10 bg-slate-950/90 backdrop-blur-xl">
+            <div class="px-4 py-3 space-y-2 flex flex-col text-sm font-medium text-slate-200">
+                <a href="#about" class="mobile-link py-2 px-3 rounded-lg hover:bg-white/10">About</a>
+                <a href="#skills" class="mobile-link py-2 px-3 rounded-lg hover:bg-white/10">Skills</a>
+                <a href="#experience" class="mobile-link py-2 px-3 rounded-lg hover:bg-white/10">Experience</a>
+                <a href="#projects" class="mobile-link py-2 px-3 rounded-lg hover:bg-white/10">Projects</a>
+                <a href="#resume" class="mobile-link py-2 px-3 rounded-lg hover:bg-white/10">Resume</a>
+                <a href="#contact" class="mobile-link py-2 px-3 rounded-lg bg-indigo-500/30 border border-indigo-400/30 text-white">Contact</a>
+            </div>
+        </div>
+    </header>
+
+    <main id="top" class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-16 sm:space-y-24">
+
+        <!-- Hero Section -->
+        <section class="glass-card rounded-3xl p-6 sm:p-12 text-center sm:text-left relative overflow-hidden">
+            <div class="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-8">
+                <div class="space-y-5 max-w-2xl">
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium confirmed-badge">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        Digital Marketing &amp; E-Commerce Expert • New Delhi, India
+                    </div>
+                    <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
+                        Hi, I'm Vishal Kumar
+                    </h1>
+                    <p class="text-base sm:text-lg text-slate-300 leading-relaxed">
+                        Results-driven Digital Marketing Expert with 3+ years of hands-on experience scaling web e-commerce platforms, managing high-ROI paid media campaigns, and managing e-commerce operations at <strong class="text-white">Baba Jeans Garment</strong>.
+                    </p>
+                    <div class="flex flex-wrap items-center justify-center sm:justify-start gap-3 pt-2">
+                        <a href="https://wa.me/919267941477?text=Hi%20Vishal%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20connect." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold shadow-lg transition">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span>Chat on WhatsApp</span>
+                        </a>
+                        <a href="https://instagram.com/vishal.adcraft.co" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-gradient-to-r from-indigo-500 to-pink-500 hover:from-indigo-400 hover:to-pink-400 text-white font-semibold shadow-lg transition">
+                            <i class="fa-brands fa-instagram text-lg"></i>
+                            <span>@vishal.adcraft.co</span>
+                        </a>
+                        <a href="mailto:vishalkmr99114@gmail.com" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-white/10 hover:bg-white/20 text-white font-semibold border border-white/20 transition">
+                            <i class="fa-regular fa-envelope text-lg"></i>
+                            <span>Email Me</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Glass Profile Summary Card -->
+                <div class="glass-card rounded-3xl p-6 w-full max-w-xs text-center space-y-4 border border-white/20">
+                    <div class="w-24 h-24 mx-auto rounded-2xl bg-gradient-to-br from-indigo-500/40 to-cyan-500/40 border border-white/20 flex items-center justify-center text-3xl font-bold text-white shadow-inner">
+                        VK
+                    </div>
+                    <div>
+                        <p class="font-bold text-white text-lg">Vishal Kumar</p>
+                        <p class="text-xs text-indigo-300 font-medium">Digital Marketing Expert</p>
+                        <p class="text-xs text-slate-300 mt-1">Baba Jeans Garment • New Delhi</p>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2 pt-2 border-t border-white/10 text-left">
+                        <div class="p-2.5 rounded-xl bg-white/5">
+                            <p class="text-lg font-bold text-emerald-300">3.2x</p>
+                            <p class="text-[10px] text-slate-400">Revenue Scaled</p>
+                        </div>
+                        <div class="p-2.5 rounded-xl bg-white/5">
+                            <p class="text-lg font-bold text-indigo-300">4.5x</p>
+                            <p class="text-[10px] text-slate-400">Avg. ROAS</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="scroll-mt-24 space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <h2 class="text-2xl sm:text-3xl font-bold text-white">About</h2>
+                <span class="text-xs px-3 py-1 rounded-full confirmed-badge">Verified from Resume</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="glass-card glass-card-hover rounded-2xl p-6 space-y-3 md:col-span-2">
+                    <h3 class="text-sm font-semibold uppercase tracking-wider text-emerald-300">Professional Summary</h3>
+                    <p class="text-slate-200 leading-relaxed text-sm sm:text-base">
+                        Results-driven Digital Marketing Expert with <strong>3+ years of hands-on experience</strong> scaling web e-commerce platforms, managing high-ROI paid media campaigns, and building personal brands from the ground up. Proven expertise in performance marketing, SEO, conversion rate optimization (CRO), content strategy, and marketplace growth. Currently managing and understanding e-commerce operations at <strong>Baba Jeans Garment</strong>.
+                    </p>
+                </div>
+                <div class="glass-card glass-card-hover rounded-2xl p-6 space-y-3">
+                    <h3 class="text-sm font-semibold uppercase tracking-wider text-indigo-300">Quick Highlights</h3>
+                    <ul class="space-y-2 text-sm text-slate-200">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400 text-xs"></i> 3.2x monthly revenue growth</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400 text-xs"></i> 4.5x average ROAS</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400 text-xs"></i> +38% checkout conversion rate</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400 text-xs"></i> +140% organic search traffic</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400 text-xs"></i> 500K+ organic brand views</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="scroll-mt-24 space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <h2 class="text-2xl sm:text-3xl font-bold text-white">Skills</h2>
+                <span class="text-xs px-3 py-1 rounded-full confirmed-badge">Confirmed &amp; Verified</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <div class="glass-card glass-card-hover rounded-2xl p-6 space-y-2">
+                    <div class="w-10 h-10 rounded-xl bg-indigo-500/20 text-indigo-300 flex items-center justify-center mb-3">
+                        <i class="fa-brands fa-meta"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-white">Meta Ads</h3>
+                    <p class="text-xs text-slate-300">Facebook &amp; Instagram performance campaigns, remarketing, Meta Pixel, ROAS &amp; CAC optimization.</p>
+                </div>
+                <div class="glass-card glass-card-hover rounded-2xl p-6 space-y-2">
+                    <div class="w-10 h-10 rounded-xl bg-sky-500/20 text-sky-300 flex items-center justify-center mb-3">
+                        <i class="fa-brands fa-google"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-white">Google Ads</h3>
+                    <p class="text-xs text-slate-300">Search, Shopping, Display, and YouTube campaigns scaled for profitable e-commerce sales.</p>
+                </div>
+                <div class="glass-card glass-card-hover rounded-2xl p-6 space-y-2">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center mb-3">
+                        <i class="fa-solid fa-magnifying-glass-chart"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-white">SEO &amp; Content Strategy</h3>
+                    <p class="text-xs text-slate-300">On-page, off-page &amp; technical SEO, keyword research, copywriting, and reel scripting.</p>
+                </div>
+                <div class="glass-card glass-card-hover rounded-2xl p-6 space-y-2">
+                    <div class="w-10 h-10 rounded-xl bg-lime-500/20 text-lime-300 flex items-center justify-center mb-3">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-white">Shopify &amp; WooCommerce</h3>
+                    <p class="text-xs text-slate-300">Storefront optimization, landing page CRO, A/B testing, and streamlined checkout funnels.</p>
+                </div>
+                <div class="glass-card glass-card-hover rounded-2xl p-6 space-y-2">
+                    <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-300 flex items-center justify-center mb-3">
+                        <i class="fa-solid fa-store"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-white">Amazon, Flipkart &amp; Meesho</h3>
+                    <p class="text-xs text-slate-300">Seller Central management, catalog growth, and high-converting product listing optimization.</p>
+                </div>
+                <div class="glass-card glass-card-hover rounded-2xl p-6 space-y-2">
+                    <div class="w-10 h-10 rounded-xl bg-pink-500/20 text-pink-300 flex items-center justify-center mb-3">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+                    <h3 class="text-lg font-semibold text-white">Analytics &amp; Tools</h3>
+                    <p class="text-xs text-slate-300">Google Analytics 4 (GA4), Search Console, GTM, Canva, Semrush/Ahrefs, Email &amp; WhatsApp Automation.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section id="experience" class="scroll-mt-24 space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <h2 class="text-2xl sm:text-3xl font-bold text-white">Experience</h2>
+                <span class="text-xs px-3 py-1 rounded-full confirmed-badge">3+ Years Experience</span>
+            </div>
+            <div class="space-y-5">
+                <!-- Current Workplace -->
+                <div class="glass-card rounded-2xl p-6 sm:p-8 space-y-3">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div>
+                            <h3 class="text-xl font-bold text-white">Baba Jeans Garment</h3>
+                            <p class="text-indigo-300 font-medium text-sm sm:text-base">E-Commerce Operations &amp; Digital Marketing</p>
+                        </div>
+                        <span class="self-start sm:self-center text-xs px-3 py-1 rounded-full confirmed-badge">Current Workplace</span>
+                    </div>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                        Managing and understanding the company’s e-commerce operations.
+                    </p>
+                </div>
+
+                <!-- Personal Brand -->
+                <div class="glass-card rounded-2xl p-6 sm:p-8 space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div>
+                            <h3 class="text-xl font-bold text-white">Founder &amp; Personal Brand Strategist</h3>
+                            <p class="text-pink-300 font-medium text-sm sm:text-base">Self-Employed / Personal Brand (@vishal.adcraft.co)</p>
+                        </div>
+                        <span class="self-start sm:self-center text-xs px-3 py-1 rounded-full bg-white/10 text-slate-200 border border-white/15">Jan 2024 – Present</span>
+                    </div>
+                    <ul class="space-y-2 text-slate-300 text-sm leading-relaxed list-disc list-inside">
+                        <li>Built and scaled a personal digital brand across Instagram, YouTube, and LinkedIn through short-form video reels, educational content, and storytelling.</li>
+                        <li>Designed cohesive visual brand identity, content calendars, and audience-engagement funnels to grow organic reach, community trust, and inbound consulting leads.</li>
+                        <li>Leveraged AI content workflows, trend research, and audience analytics to maximize watch time, engagement rate, and lead-magnet conversions.</li>
+                    </ul>
+                </div>
+
+                <!-- NexaCart -->
+                <div class="glass-card rounded-2xl p-6 sm:p-8 space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div>
+                            <h3 class="text-xl font-bold text-white">Digital Marketing &amp; E-Commerce Specialist</h3>
+                            <p class="text-cyan-300 font-medium text-sm sm:text-base">NexaCart E-Commerce Solutions Pvt. Ltd. • New Delhi</p>
+                        </div>
+                        <span class="self-start sm:self-center text-xs px-3 py-1 rounded-full bg-white/10 text-slate-200 border border-white/15">Jan 2023 – Dec 2025 (3 Years)</span>
+                    </div>
+                    <ul class="space-y-2 text-slate-300 text-sm leading-relaxed list-disc list-inside">
+                        <li>Managed end-to-end digital marketing, storefront optimization, and catalog growth across Shopify, WooCommerce, Amazon, Flipkart, and Meesho.</li>
+                        <li>Planned, launched, and optimized performance ad campaigns across Meta Ads (Facebook/Instagram) and Google Ads (Search, Shopping, Display), improving ROAS and lowering CAC.</li>
+                        <li>Executed on-page/off-page SEO, product listing keyword optimization, and A/B testing on landing pages to boost organic traffic and checkout conversion rates.</li>
+                        <li>Analyzed funnel drop-offs, user behavior, and sales metrics using Google Analytics 4 (GA4) and Google Search Console to drive data-backed retention campaigns.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="scroll-mt-24 space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <h2 class="text-2xl sm:text-3xl font-bold text-white">Projects &amp; Case Studies</h2>
+                <span class="text-xs px-3 py-1 rounded-full confirmed-badge">From Resume Highlights</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="glass-card glass-card-hover rounded-2xl p-6 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-indigo-500/20 text-indigo-300">Paid Media &amp; Scaling</span>
+                        <span class="text-sm font-bold text-emerald-300">3.2x Revenue • 4.5x ROAS</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white">E-Commerce Revenue Scaling</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Scaled monthly e-commerce revenue by 3.2x while maintaining an average 4.5x ROAS across Meta Ads and Google Shopping campaigns through structured testing and remarketing.
+                    </p>
+                </div>
+
+                <div class="glass-card glass-card-hover rounded-2xl p-6 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-cyan-500/20 text-cyan-300">CRO &amp; Storefront</span>
+                        <span class="text-sm font-bold text-emerald-300">+38% Conversion Rate</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white">Landing Page &amp; Checkout Optimization</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Improved storefront conversion rate by 38% using landing page CRO, A/B testing, high-converting ad creatives, and streamlined checkout funnels informed by GA4 data.
+                    </p>
+                </div>
+
+                <div class="glass-card glass-card-hover rounded-2xl p-6 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300">SEO &amp; Marketplaces</span>
+                        <span class="text-sm font-bold text-emerald-300">+140% Organic Traffic</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white">12-Month SEO &amp; Listing Growth</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Grew organic search traffic by 140% within 12 months via technical SEO, high-intent keyword targeting, and optimized product descriptions across web and marketplaces.
+                    </p>
+                </div>
+
+                <div class="glass-card glass-card-hover rounded-2xl p-6 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-pink-500/20 text-pink-300">Personal Branding</span>
+                        <span class="text-sm font-bold text-emerald-300">500K+ Organic Views</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white">Creator-Led Inbound Funnel</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Built an engaged digital marketing community across Instagram, YouTube, and LinkedIn generating 500K+ organic views and consistent inbound B2B/D2C client inquiries.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Resume & Education Section -->
+        <section id="resume" class="scroll-mt-24 space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <h2 class="text-2xl sm:text-3xl font-bold text-white">Resume &amp; Education</h2>
+                <span class="text-xs px-3 py-1 rounded-full confirmed-badge">Incorporated</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="glass-card rounded-2xl p-6 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-indigo-500/20 text-indigo-300 flex items-center justify-center">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold text-white">Education</h3>
+                    </div>
+                    <div class="space-y-3 text-sm">
+                        <div class="p-3 rounded-xl bg-white/5 border border-white/10">
+                            <p class="font-semibold text-white">Bachelor of Arts (B.A.)</p>
+                            <p class="text-slate-300">School of Open Learning, University of Delhi (DU SOL)</p>
+                        </div>
+                        <div class="p-3 rounded-xl bg-white/5 border border-white/10">
+                            <p class="font-semibold text-white">Senior Secondary (Class XII) &amp; Secondary (Class X)</p>
+                            <p class="text-slate-300">C.B.S.E., New Delhi</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6 flex flex-col justify-between gap-5">
+                    <div class="space-y-2">
+                        <h3 class="text-lg font-semibold text-white">Download / Print Resume</h3>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            All details from <em>Vishal Kumar - Digital Marketing Expert Resume.pdf</em> are integrated into this portfolio. You can print or save this page as a PDF anytime.
+                        </p>
+                    </div>
+                    <button type="button" onclick="window.print()" class="self-start px-5 py-3 rounded-2xl bg-indigo-500 hover:bg-indigo-400 text-white text-sm font-semibold shadow-lg transition inline-flex items-center gap-2">
+                        <i class="fa-solid fa-print"></i>
+                        <span>Print / Save as PDF</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="scroll-mt-24 space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <h2 class="text-2xl sm:text-3xl font-bold text-white">Contact</h2>
+                <span class="text-xs px-3 py-1 rounded-full confirmed-badge">All Links Live</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- WhatsApp Card -->
+                <a href="https://wa.me/919267941477?text=Hi%20Vishal%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20connect." target="_blank" rel="noopener noreferrer" class="glass-card glass-card-hover rounded-2xl p-6 flex items-center gap-4 group">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center text-2xl shrink-0 border border-emerald-400/30">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <p class="text-xs text-emerald-300 font-medium">WhatsApp</p>
+                        <p class="text-white font-semibold truncate">+91 92679 41477</p>
+                        <p class="text-xs text-slate-400 group-hover:text-slate-200 transition">Start a chat &rarr;</p>
+                    </div>
+                </a>
+
+                <!-- Instagram Card -->
+                <a href="https://instagram.com/vishal.adcraft.co" target="_blank" rel="noopener noreferrer" class="glass-card glass-card-hover rounded-2xl p-6 flex items-center gap-4 group">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-pink-500 to-indigo-500 flex items-center justify-center text-white text-2xl shrink-0 shadow-lg">
+                        <i class="fa-brands fa-instagram"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <p class="text-xs text-pink-300 font-medium">Instagram</p>
+                        <p class="text-white font-semibold truncate">@vishal.adcraft.co</p>
+                        <p class="text-xs text-slate-400 group-hover:text-slate-200 transition">Open profile &rarr;</p>
+                    </div>
+                </a>
+
+                <!-- Email Card -->
+                <a href="mailto:vishalkmr99114@gmail.com" class="glass-card glass-card-hover rounded-2xl p-6 flex items-center gap-4 group">
+                    <div class="w-12 h-12 rounded-2xl bg-indigo-500/20 text-indigo-300 flex items-center justify-center text-2xl shrink-0 border border-indigo-400/30">
+                        <i class="fa-regular fa-envelope"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <p class="text-xs text-indigo-300 font-medium">Email</p>
+                        <p class="text-white font-semibold truncate">vishalkmr99114@gmail.com</p>
+                        <p class="text-xs text-slate-400 group-hover:text-slate-200 transition">Send an email &rarr;</p>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/10 mt-12">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+            <p>&copy; 2026 Vishal Kumar. Digital Marketing &amp; E-Commerce Portfolio.</p>
+            <p>Instagram: <a href="https://instagram.com/vishal.adcraft.co" target="_blank" rel="noopener noreferrer" class="text-slate-200 hover:text-white underline">@vishal.adcraft.co</a></p>
+        </div>
+    </footer>
+
+    <!-- Custom Modal Message Box (no alert()) -->
+    <div id="message-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm">
+        <div class="glass-card rounded-2xl max-w-sm w-full p-6 space-y-4 border border-white/20">
+            <div class="flex items-center justify-between">
+                <h3 class="text-base font-semibold text-white">Action Pending</h3>
+                <button type="button" onclick="closeMessage()" class="text-slate-400 hover:text-white p-1" aria-label="Close modal">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <p id="message-text" class="text-sm text-slate-200 leading-relaxed"></p>
+            <button type="button" onclick="closeMessage()" class="w-full py-2.5 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white text-sm font-semibold transition">
+                Got it
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Mobile menu toggle
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileBtn.addEventListener('click', () => {
+            const isHidden = mobileMenu.classList.toggle('hidden');
+            mobileBtn.setAttribute('aria-expanded', String(!isHidden));
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                mobileBtn.setAttribute('aria-expanded', 'false');
+            });
+        });
+
+        // Custom modal helpers
+        function showMessage(text) {
+            document.getElementById('message-text').textContent = text;
+            const modal = document.getElementById('message-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeMessage() {
+            const modal = document.getElementById('message-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+    </script>
+</body>
+</html>
